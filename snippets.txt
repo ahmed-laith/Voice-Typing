@@ -1,0 +1,7 @@
+# Voice Snippets: say the trigger phrase alone (or say "اختصار <trigger>") to expand it automatically.
+# Format: trigger1 | trigger2 => expanded text   (use \n for line breaks; edit & save anytime without restarting)
+#
+# Examples (uncomment and customize with your real info):
+# ايميلي | إيميلي | my email => name@example.com
+# توقيعي | توقيع العمل => مع أطيب التحيات،\nأحمد
+# برومبت الفحص => راجع الكود التالي بدقة واذكر الأخطاء المحتملة والتحسينات:

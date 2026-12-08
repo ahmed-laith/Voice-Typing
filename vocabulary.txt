@@ -39,6 +39,9 @@ Sonnet
 Fable
 benchmark
 Voice Typing
+Wispr Flow
+ChatGPT
+Cursor
 Zotero
 MarkItDown
 Remotion

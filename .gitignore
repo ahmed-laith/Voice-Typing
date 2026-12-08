@@ -11,16 +11,22 @@ models/
 *.pt
 *.onnx
 
-# User Audio & History (Privacy)
+# User Audio, Logs & Personal Learning Data (Privacy)
 samples/auto/*.wav
+samples/auto/*.json
 samples/*.wav
 *.wav
+!tests/sample_en.wav
 history.jsonl
 last_recording.wav
-voice_typing.log
+voice_typing.log*
 benchmark_results*.json
 model_scout_state.json
 maintenance_report.txt
+data/style_profile.md
+data/context_memory.jsonl
+data/auto_learn_candidates.json
+tests/native_result.txt
 
 # Private API Keys (CRITICAL)
 gemini_key.txt
@@ -32,6 +38,7 @@ anthropic_key.txt
 _backups/
 panel_position.json
 run_queue.done
+*.tmp
 
 # Video Render & Private media
 *.mp4

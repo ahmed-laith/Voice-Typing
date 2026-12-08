@@ -1,5 +1,6 @@
 anthropic
 faster-whisper
+httpx
 keyboard
 numpy
 nvidia-cublas-cu12
@@ -8,4 +9,4 @@ pillow
 pyperclip
 pystray
 sounddevice
-httpx
+websockets

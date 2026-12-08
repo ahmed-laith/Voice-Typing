@@ -153,54 +153,7 @@ def save_auto(data: dict):
 def suggest_rules(hyp: str, text: str) -> list[dict]:
     """Word-level differences between what the app wrote and what you corrected it to, as
     'wrong => right' rules for corrections.txt (one or two words each side)."""
-    import difflib
-    import re
-
-    def words(s):
-        return re.sub(r"[،,.!?؟:;\"()«»]", " ", s).split()
-
-    def sim(x, y):
-        return difflib.SequenceMatcher(None, x, y).ratio()
-
-    def align(xs, ys):
-        """Pairs words of two changed blocks (1:1, 2:1, 1:2) so that similar words end up together."""
-        n, m = len(xs), len(ys)
-        best = {(0, 0): (0.0, [])}
-        for i in range(n + 1):
-            for j in range(m + 1):
-                if (i, j) not in best:
-                    continue
-                cost, segs = best[(i, j)]
-                moves = []
-                if i < n and j < m:
-                    moves.append((1, 1, 1 - sim(xs[i], ys[j])))
-                if i + 1 < n and j < m:
-                    moves.append((2, 1, 1 - sim(xs[i] + xs[i + 1], ys[j])))
-                if i < n and j + 1 < m:
-                    moves.append((1, 2, 1 - sim(xs[i], ys[j] + ys[j + 1])))
-                if i < n:
-                    moves.append((1, 0, 1.0))
-                if j < m:
-                    moves.append((0, 1, 1.0))
-                for di, dj, c in moves:
-                    key = (i + di, j + dj)
-                    if key not in best or cost + c < best[key][0]:
-                        best[key] = (cost + c, segs + [(i, i + di, j, j + dj, c)])
-        return best[(n, m)][1]
-
-    a, b = words(hyp), words(text)
-    out = []
-    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
-        if op != "replace" or max(i2 - i1, j2 - j1) > 8:
-            continue
-        for s1, s2, t1, t2, cost in align(a[i1:i2], b[j1:j2]):
-            if not (s2 > s1 and t2 > t1) or cost > 0.6:  # skip insertions, deletions, unrelated words
-                continue
-            wrong, right = " ".join(a[i1:i2][s1:s2]), " ".join(b[j1:j2][t1:t2])
-            rule = {"wrong": wrong, "right": right}
-            if wrong != right and wrong.strip() and right.strip() and rule not in out:
-                out.append(rule)
-    return out
+    return vt.extract_correction_rules(hyp, text)
 
 
 def add_rule(wrong: str, right: str) -> bool:
